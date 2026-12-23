@@ -260,7 +260,13 @@ h2 span { display: inline-block; }
   #menu:popover-open { position: fixed; inset: 0; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: start; gap: 14px; padding: var(--pad); background: var(--cherry); color: var(--champagne); font: 52px/1.1 var(--display); }
 }
 
+/* На широком экране подвал кончается сразу после кнопки, купол обрезан краем страницы */
+@media (min-width: 1000.02px) {
+  .dome { min-height: 0; padding-bottom: 48px; border-radius: 0; clip-path: circle(50vw at 50% 50vw); }
+  .dome .narrow-only { display: none; }
+}
 @media (max-width: 1000px) {
+  .dome .wide-only { display: none; }
   .brand .logo, .solid .brand .logo { width: 160px; }
   .hero { --ring: max(200px, min(82vw, 48svh, 95svh - 380px)); align-content: end; padding: calc(116px + var(--ring) * 1.05) var(--pad) 36px; }
   .hero::before { background: linear-gradient(0deg, #1C0B12f2 26%, #1C0B1200 62%); }
