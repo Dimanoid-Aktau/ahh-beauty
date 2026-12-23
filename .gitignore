@@ -1,0 +1,10 @@
+# В репозиторий идут только файлы сайта
+/*
+!/.gitignore
+!/index.html
+!/style.css
+!/script.js
+!/i18n.js
+!/logo_ahh.svg
+!/img/
+/img/*.jpg
