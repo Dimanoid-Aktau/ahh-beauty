@@ -2,10 +2,12 @@ const $ = s => document.querySelector(s);
 
 /* Шапка темнеет, как только страницу прокрутили, а под текущим разделом в меню появляется линия */
 const links = [...document.querySelectorAll('#menu a[href^="#"]')];
+/* Формы записи в меню нет, на ней линия гаснет */
+const blocks = [...document.querySelectorAll('#services, #price, #book, #guests, #contacts')];
 const onScroll = () => {
   $('.top').classList.toggle('solid', scrollY > 40);
-  const now = links.filter(a => $(a.hash).getBoundingClientRect().top < innerHeight * .45).pop();
-  links.forEach(a => a === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  const now = blocks.filter(b => b.getBoundingClientRect().top < innerHeight * .45).pop();
+  links.forEach(a => a.hash === `#${now?.id}` ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -36,7 +38,7 @@ console.assert(tr('от\u00a020\u00a0000\u00a0₸', 'en') === 'from 20 000 ₸' 
 const texts = [];
 for (let n, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); (n = w.nextNode());)
   if (/[А-Яа-яЁё]/.test(n.data) && !n.parentElement.closest('.lang, h2')) texts.push([n, n.data]);
-const labels = [...document.querySelectorAll('[aria-label]:not([data-lang])')].map(e => [e, e.getAttribute('aria-label')]);
+const labels = ['aria-label', 'placeholder', 'title'].flatMap(a => [...document.querySelectorAll(`[${a}]:not([data-lang])`)].map(e => [e, a, e.getAttribute(a)]));
 const title = document.title;
 
 /* Заголовки блоков: половины фразы съезжаются с двух сторон, одиночные слова выходят по очереди слева и справа */
@@ -65,7 +67,7 @@ function setLang(lang) {
   document.title = tr(title, lang);
   texts.forEach(([n, ru]) => { n.data = lang === 'ru' ? ru : ru.match(/^\s*/)[0] + tr(ru, lang).trim() + ru.match(/\s*$/)[0]; });
   heads.forEach(h => setHead(h, lang));
-  labels.forEach(([e, ru]) => e.setAttribute('aria-label', tr(ru, lang)));
+  labels.forEach(([e, a, ru]) => e.setAttribute(a, tr(ru, lang)));
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   try { localStorage.lang = lang; } catch { /* приватный режим: язык просто не запомнится */ }
   updateCart();
@@ -94,6 +96,19 @@ function updateCart() {
 }
 $('.cats').addEventListener('change', updateCart);
 $('#cart-clear').addEventListener('click', () => { document.querySelectorAll('.rows input:checked').forEach(b => b.checked = false); updateCart(); });
+
+/* Форма записи: собирает сообщение на русском и открывает WhatsApp, на сайте ничего не хранится */
+const bookText = ({ name, phone, service, date, time, note }) => [
+  'Здравствуйте! Хочу записаться в Ahh beauty.', `Имя: ${name.trim()}`, `Телефон: ${phone.trim()}`, `Услуга: ${service}`,
+  date && `Дата: ${date.split('-').reverse().join('.')}`, time && `Время: ${time}`, note.trim() && `Комментарий: ${note.trim()}`,
+].filter(Boolean).join('\n');
+console.assert(bookText({ name: ' Аня ', phone: '+7 700', service: 'Брови', date: '2027-01-05', time: '', note: ' ' })
+  === 'Здравствуйте! Хочу записаться в Ahh beauty.\nИмя: Аня\nТелефон: +7 700\nУслуга: Брови\nДата: 05.01.2027', 'bookText() собирает неверно');
+$('#book-form').elements.date.min = new Date().toLocaleDateString('sv');
+$('#book-form').addEventListener('submit', e => {
+  e.preventDefault();
+  location.href = `${e.target.action}?text=${encodeURIComponent(bookText(Object.fromEntries(new FormData(e.target))))}`;
+});
 
 let saved; try { saved = localStorage.lang; } catch { /* см. setLang */ }
 setLang(['kk', 'en'].includes(saved) ? saved : 'ru');

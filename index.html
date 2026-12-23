@@ -26,7 +26,6 @@
   <nav id="menu" popover aria-label="Разделы">
     <a href="#services">Услуги</a>
     <a href="#price">Прайс</a>
-    <a href="#masters">Мастера</a>
     <a href="#guests">Гости</a>
     <a href="#contacts">Контакты</a>
     <a class="tel" href="tel:+77003912304"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.5 9.6 8 7.7 9.9a13 13 0 0 0 6.4 6.4L16 14.4l4.5 2.4v2.4a1.9 1.9 0 0 1-2 1.9A15.6 15.6 0 0 1 2.9 5.5a1.9 1.9 0 0 1 1.9-2z"/></svg>+7&nbsp;700&nbsp;391&nbsp;23&nbsp;04</a>
@@ -307,17 +306,36 @@
     <p class="note">У косметологических процедур есть противопоказания. Нужна консультация специалиста.</p>
   </section>
 
-  <section class="masters" id="masters">
-    <h2>Мастера</h2>
-    <ul>
-      <li><b>Айнагуль</b><span>Стрижки</span></li>
-      <li><b>Ирина</b><span>Стрижки</span></li>
-      <li><b>Анна</b><span>Волосы</span></li>
-      <li><b>Жанель</b><span>Макияж</span></li>
-      <li><b>Бигайша</b><span>Макияж</span></li>
-      <li><b>Фариза Курбаналиева</b><span>Косметолог-эстетист</span></li>
-      <li><b>Кира Матжановна</b><span>Инъекционная косметология</span></li>
-    </ul>
+  <section class="book" id="book">
+    <div class="book-text">
+      <h2>Запишитесь за&nbsp;минуту</h2>
+      <p>Заполните форму, и откроется WhatsApp с готовым сообщением. Останется только отправить его, а мы подтвердим время.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 0 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg><span>15-й микрорайон, 62, ЖК «Оркен»</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.4 2.2"/></svg><span><span>Каждый день</span> <span>с 9:00 до 21:00</span></span></li>
+      </ul>
+    </div>
+    <form class="book-form" id="book-form" action="https://wa.me/77003912304">
+      <label><span>Ваше имя <i aria-hidden="true">*</i></span><input name="name" autocomplete="given-name" placeholder="Айгерим" pattern=".*\S.*" required></label>
+      <label><span>Телефон <i aria-hidden="true">*</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___ __ __" pattern="(\D*\d){10,12}\D*" title="Номер целиком, например +7 700 123 45 67" required></label>
+      <label class="wide"><span>Услуга</span>
+        <select name="service">
+          <option value="Не знаю, подскажите">Не знаю, подскажите</option>
+          <option value="Волосы">Волосы</option>
+          <option value="Макияж">Макияж</option>
+          <option value="Маникюр">Маникюр</option>
+          <option value="Педикюр">Педикюр</option>
+          <option value="Брови">Брови</option>
+          <option value="Ресницы">Ресницы</option>
+          <option value="Косметология">Косметология</option>
+        </select>
+      </label>
+      <label><span>Желаемая дата</span><input name="date" type="date"></label>
+      <label><span>Удобное время</span><input name="time" type="time" min="09:00" max="21:00"></label>
+      <label class="wide"><span>Комментарий</span><textarea name="note" rows="3" maxlength="500" placeholder="Например: хочу тёплый блонд, волосы ниже плеч"></textarea></label>
+      <button class="btn wide" type="submit">Отправить в WhatsApp</button>
+      <p class="wide">Поля со звёздочкой обязательны</p>
+    </form>
   </section>
 
   <section class="guests" id="guests">
