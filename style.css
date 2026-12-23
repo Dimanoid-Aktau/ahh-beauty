@@ -215,6 +215,20 @@ h2 { font-size: clamp(44px, 6.4vw, 108px); letter-spacing: -.01em; }
 .dome .logo { width: min(360px, 52vw); }
 .dome h2 { margin: clamp(24px, 3vw, 52px) 0 clamp(28px, 3vw, 48px); }
 
+/* Кнопки в углу: связь с салоном и наверх */
+:root { --float: 24px; }
+.float { position: fixed; z-index: 8; right: 24px; bottom: var(--float); display: grid; gap: 12px; }
+.float > * { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1.5px solid var(--rose); border-radius: 50%; background: var(--cherry); color: var(--champagne); cursor: pointer; transition: background-color .3s, color .3s, opacity .3s, visibility .3s; }
+.float > :hover, .float:has(+ .chat:popover-open) button { background: var(--champagne); color: var(--cherry); }
+.float svg, .chat svg { width: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.float svg { width: 28px; }
+/* На первом экране подниматься некуда */
+body:not(:has(.top.solid)) .float a { opacity: 0; visibility: hidden; }
+.chat { inset: auto 24px calc(var(--float) + 140px) auto; padding: 0; border: 0; background: none; overflow: visible; }
+.chat:popover-open { display: grid; justify-items: end; gap: 10px; }
+.chat a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 24px 0 18px; border: 1.5px solid var(--rose); border-radius: 99px; background: var(--champagne); color: var(--cherry-dark); font-weight: 600; text-decoration: none; }
+.chat a:hover { background: var(--black); color: var(--champagne); }
+
 /* Выбранные услуги */
 .cart {
   position: fixed; z-index: 9; left: 50%; bottom: 20px; translate: -50% 0;
@@ -266,6 +280,8 @@ h2 span { display: inline-block; }
   .dome .narrow-only { display: none; }
 }
 @media (max-width: 1000px) {
+  /* Полоса выбранных услуг занимает низ экрана, кнопки встают над ней */
+  :root:has(.cart:not([hidden])) { --float: 100px; }
   .dome .wide-only { display: none; }
   .brand .logo, .solid .brand .logo { width: 160px; }
   .hero { --ring: max(200px, min(82vw, 48svh, 95svh - 380px)); align-content: end; padding: calc(116px + var(--ring) * 1.05) var(--pad) 36px; }
@@ -310,5 +326,9 @@ h2 span { display: inline-block; }
   .dome { padding-top: 26vw; }
   .map-box { height: min(62svh, 460px); }
   .cart { gap: 14px; padding-left: 22px; }
+  /* Чат стоит чуть выше кнопок первого экрана */
+  :root { --float: 36px; }
+  .float { right: 14px; }
+  .chat { right: 14px; }
   .cart span { display: block; font-size: 15px; }
 }
