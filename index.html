@@ -10,12 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&family=Forum&family=Golos+Text:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"Ahh beauty","telephone":"+77003912304","address":{"@type":"PostalAddress","streetAddress":"15-й микрорайон, 62, ЖК «Оркен»","addressLocality":"Актау","addressCountry":"KZ"},"openingHours":"Mo-Su 09:00-21:00","priceRange":"от 1000 ₸","sameAs":["https://www.instagram.com/ahh_beauty_aktau"]}
 </script>
 <script src="i18n.js" defer></script>
 <script src="script.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -379,16 +381,26 @@
     <button type="button" data-dir="1" aria-label="Следующие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     <p class="more"><a href="https://www.instagram.com/stories/highlights/18098229203369179/">Все отзывы в Instagram</a> <a href="https://2gis.kz/aktau/firm/70000001068955425/tab/reviews">Отзывы в 2ГИС</a></p>
   </section>
+
+  <section class="find" id="contacts">
+    <div>
+      <h2>Как нас найти</h2>
+      <address>
+        <p>15-й микрорайон, 62, ЖК «Оркен»<br><a href="https://2gis.kz/aktau/firm/70000001068955425">Открыть в 2ГИС</a></p>
+        <p>Каждый день<br>с 9:00 до 21:00</p>
+        <p><a href="tel:+77003912304">+7&nbsp;700&nbsp;391&nbsp;23&nbsp;04</a><br><a href="https://www.instagram.com/ahh_beauty_aktau">@ahh_beauty_aktau</a></p>
+      </address>
+    </div>
+    <div class="map-box">
+      <div id="map" role="region" aria-label="Карта: салон Ahh beauty в ЖК «Оркен»"></div>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.6605931,51.1404777" target="_blank" rel="noopener">Построить маршрут</a>
+    </div>
+  </section>
 </main>
 
-<footer class="dome" id="contacts">
+<footer class="dome">
   <img class="logo" src="logo_ahh.svg" alt="Ahh beauty by Gulshat Akhmet" width="150" height="79">
   <h2>Ждём вас в&nbsp;Актау</h2>
-  <address>
-    <p>15-й микрорайон, 62, ЖК «Оркен»<br><a href="https://2gis.kz/aktau/firm/70000001068955425">Открыть в 2ГИС</a></p>
-    <p>Каждый день<br>с 9:00 до 21:00</p>
-    <p><a href="tel:+77003912304">+7&nbsp;700&nbsp;391&nbsp;23&nbsp;04</a><br><a href="https://www.instagram.com/ahh_beauty_aktau">@ahh_beauty_aktau</a></p>
-  </address>
   <a class="btn" href="https://wa.me/77003912304?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Ahh%20beauty.">Записаться в WhatsApp</a>
 </footer>
 

@@ -187,6 +187,26 @@ h2 { font-size: clamp(44px, 6.4vw, 108px); letter-spacing: -.01em; }
 .guests button:hover { background: var(--champagne); color: var(--cherry-dark); }
 .guests button svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .guests .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; }
+.find { scroll-margin-top: 24px; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(36px, 5vw, 88px); align-items: center; padding: 0 var(--pad) clamp(72px, 9vw, 150px); background: var(--cherry-dark); }
+.find h2 { font-size: clamp(44px, 5.7vw, 108px); }
+.find address { margin-top: clamp(28px, 3vw, 48px); font-size: clamp(18px, 1.5vw, 24px); font-style: normal; }
+.find address p { padding: 20px 0; border-top: 1px solid var(--rose); }
+/* isolation: слои карты не должны перекрывать шапку */
+.map-box { position: relative; isolation: isolate; height: clamp(460px, 46vw, 720px); border-radius: 28px; overflow: hidden; background: var(--champagne); }
+#map { height: 100%; background: none; font: inherit; }
+/* Карта в палитре сайта: серые плитки, поверх них цвет шампань на просвет */
+.map-box .leaflet-tile-pane { filter: grayscale(1) contrast(1.15); }
+#map::after { content: ""; position: absolute; inset: 0; z-index: 450; background: var(--champagne); mix-blend-mode: multiply; pointer-events: none; }
+.map-box .pin { display: grid; place-items: center; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--cherry); }
+.map-box .pin img { width: 60px; height: auto; rotate: 45deg; }
+.map-box .leaflet-bar { border: 0; margin: 18px 0 0 18px; }
+.map-box .leaflet-bar a:nth-child(n) { width: 44px; height: 44px; margin-bottom: 6px; border: 0; border-radius: 50%; background: var(--cherry); color: var(--champagne); font: 400 24px/42px var(--body); }
+.map-box .leaflet-bar a:hover { background: var(--black); }
+.map-box .leaflet-bar .leaflet-disabled { opacity: .5; }
+.map-box .leaflet-control-attribution { margin: 0 24px 6px 0; padding: 0 8px; border-radius: 9px; background: var(--champagne); color: var(--cherry-dark); font-size: 11px; }
+.map-box .leaflet-control-attribution a { color: inherit; }
+.map-box .btn { position: absolute; z-index: 1000; left: 50%; bottom: 34px; translate: -50% 0; background: var(--cherry); color: var(--champagne); }
+.map-box .btn:hover { background: var(--black); }
 .dome {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   min-height: 62vw; padding: clamp(84px, 9.5vw, 180px) var(--pad) clamp(48px, 5vw, 88px);
@@ -194,7 +214,6 @@ h2 { font-size: clamp(44px, 6.4vw, 108px); letter-spacing: -.01em; }
 }
 .dome .logo { width: min(360px, 52vw); }
 .dome h2 { margin: clamp(24px, 3vw, 52px) 0 clamp(28px, 3vw, 48px); }
-.dome address { display: grid; grid-template-columns: repeat(3, auto); gap: 24px clamp(32px, 6vw, 110px); margin-bottom: 40px; font-style: normal; }
 
 /* Выбранные услуги */
 .cart {
@@ -252,7 +271,7 @@ h2 span { display: inline-block; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .tile { height: clamp(300px, 62vw, 560px); }
   .rows { columns: 1; }
-  .book { grid-template-columns: 1fr; }
+  .book, .find { grid-template-columns: 1fr; }
   .reviews { --n: 2; }
 }
 
@@ -283,7 +302,7 @@ h2 span { display: inline-block; }
   .tile:not(.w) .go { display: none; }
   .tile:not(.w) .tile-text > span { max-width: none; }
   .dome { padding-top: 26vw; }
-  .dome address { grid-template-columns: 1fr; }
+  .map-box { height: min(62svh, 460px); }
   .cart { gap: 14px; padding-left: 22px; }
   .cart span { display: block; font-size: 15px; }
 }

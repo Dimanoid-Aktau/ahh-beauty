@@ -169,3 +169,22 @@ gl_FragColor=vec4(ramp(.05+.42*d*d+.5*s+.12*h)+(h2(gl_FragCoord.xy)-.5)*.02,1);}
     if (first) at = [...to];
   });
 })();
+
+/* Карта: Leaflet грузится после страницы, без него остаются адрес и кнопка маршрута.
+   shortcut: плитки openstreetmap.org бесплатны для небольшого сайта, при тысячах посетителей в день нужен платный поставщик */
+addEventListener('load', () => {
+  if (!window.L) return;
+  const salon = [43.6605931, 51.1404777];
+  const map = L.map('map', { center: salon, zoom: 16, scrollWheelZoom: false, zoomControl: false });
+  map.attributionControl.setPrefix(false);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  const zoom = L.control.zoom({ zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map).getContainer();
+  L.marker(salon, { interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [76, 76], iconAnchor: [38, 92], html: '<div class="pin" style="width:76px;height:76px"><img src="logo_ahh.svg" alt=""></div>' }) }).addTo(map);
+  /* Колесо мыши листает страницу, а масштаб меняет только после клика по карте */
+  map.on('focus', () => map.scrollWheelZoom.enable()).on('blur', () => map.scrollWheelZoom.disable());
+  zoom.querySelectorAll('a').forEach(e => ['title', 'aria-label'].forEach(a => {
+    const ru = e.getAttribute(a);
+    labels.push([e, a, ru]);
+    e.setAttribute(a, tr(ru, document.documentElement.lang));
+  }));
+});
