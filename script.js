@@ -15,6 +15,15 @@ onScroll();
 /* Меню на телефоне закрывается после выбора раздела */
 $('#menu').addEventListener('click', e => { if (e.target.closest('a') && e.currentTarget.matches(':popover-open')) e.currentTarget.hidePopover(); });
 
+/* Стрелки листают отзывы по карточке, после последней — снова первая */
+const reviews = $('.reviews');
+document.querySelectorAll('.guests button').forEach(b => b.addEventListener('click', () => {
+  const max = reviews.scrollWidth - reviews.clientWidth, x = reviews.scrollLeft, dir = +b.dataset.dir;
+  if (dir > 0 && x > max - 4) reviews.scrollTo({ left: 0 });
+  else if (dir < 0 && x < 4) reviews.scrollTo({ left: max });
+  else reviews.scrollBy({ left: dir * reviews.firstElementChild.offsetWidth });
+}));
+
 /* Плитка услуги раскрывает свою часть прайса */
 const openPrice = () => { const d = location.hash.startsWith('#price-') && $(location.hash); if (d) { d.open = true; d.scrollIntoView(); } };
 addEventListener('hashchange', openPrice);
