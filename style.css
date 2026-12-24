@@ -124,12 +124,8 @@ h2 { font-size: clamp(38px, 4.2vw, 80px); letter-spacing: -.01em; }
 .tile:hover .go { background: var(--champagne); }
 
 /* Экспресс */
-.express { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 var(--pad) 5vw; background: var(--cherry); }
-.eight { place-self: start center; width: min(31vw, 620px); margin-top: -5.5vw; }
-.eight text { font: 1300px Forum; fill: url(#satin); }
-.eight mask path { fill: #fff; stroke: #fff; stroke-width: 22; }
-.eight image { transform-box: fill-box; transform-origin: center; }
-.express div { padding-top: 5vw; }
+.express { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 3vw var(--pad); background: var(--cherry); }
+#eight { justify-self: center; height: min(46vw, 84svh); aspect-ratio: 32 / 45; }
 .express div p { max-width: 32em; margin-top: 1.2em; }
 .express .btn { margin-top: 36px; }
 
@@ -252,8 +248,6 @@ h2 span { display: inline-block; }
   h2 .from-left { translate: -45vw 0; }
   h2 .from-right { translate: 45vw 0; }
   h2.in span { opacity: 1; translate: 0 0; }
-  .eight image { scale: 1.25; transition: scale 2.4s cubic-bezier(.16, .8, .2, 1); }
-  .express:has(h2.in) image { scale: 1; }
   .reviews { scroll-behavior: smooth; }
 }
 
@@ -285,7 +279,7 @@ h2 span { display: inline-block; }
   .dome .narrow-only { display: none; }
 }
 @media (max-width: 1000px) {
-  .eight { width: 38vw; }
+  #eight { height: 54vw; }
   /* Полоса выбранных услуг занимает низ экрана, кнопки встают над ней */
   :root:has(.cart:not([hidden])) { --float: 100px; }
   .dome .wide-only { display: none; }
@@ -327,8 +321,7 @@ h2 span { display: inline-block; }
   .guests button { grid-row: 3; justify-self: end; }
   .guests button[data-dir="1"] { grid-column: 2; justify-self: start; }
   .express { padding-bottom: 72px; }
-  .express div { padding-top: 0; }
-  .eight { width: 74vw; margin: -40px 0 44px; }
+  #eight { height: 112vw; margin: 28px 0 20px; }
   .tile-text { inset: auto 14px 16px; font-size: 16px; }
   .tile:not(.w) .go { display: none; }
   .tile:not(.w) .tile-text > span { max-width: none; }
