@@ -16,8 +16,6 @@ const T = {
   'Записаться': ['Жазылу', 'Book'],
   'Записаться в WhatsApp': ['WhatsApp-та жазылу', 'Book on WhatsApp'],
 
-  'Айгерим, Динара, Ольга, Мадина, Камила, Наталья, Сауле, Жанна': ['Әйгерім, Динара, Ольга, Мадина, Камила, Наталья, Сәуле, Жанна', 'Aigerim, Dinara, Olga, Madina, Kamila, Natalia, Saule, Zhanna'],
-  'и вы': ['және сіз', 'and you'],
   'Здесь вас всегда ждут': ['Мұнда сізді әрқашан күтеді', 'You are always welcome here'],
   '«Ahh beauty» — студия в Актау, где всех знают по имени. Мы одинаково рады и тем, кто приходит к нам много лет, и тем, кто заглянул впервые.': ['«Ahh beauty» — Ақтаудағы студия, мұнда әр қонақты атымен таниды. Бізге жылдар бойы келіп жүргендерге де, алғаш рет бас сұққандарға да бірдей қуаныштымыз.', '“Ahh beauty” is a studio in Aktau where everyone is known by name. We are just as happy to see those who have been coming to us for years as those who have dropped in for the first time.'],
   'Нам правда важно, с каким настроением вы уйдёте. Поэтому мы никогда не торопим, спрашиваем, слушаем и говорим честно: что подойдёт именно вам, а что лучше не делать. Если сомневаетесь — просто приходите поговорить, это бесплатно и ни к чему не обязывает.': ['Бізден қандай көңіл күймен шығатыныңыз біз үшін шынымен маңызды. Сондықтан ешқашан асықтырмаймыз: сұраймыз, тыңдаймыз және дәл сізге не жарасатынын, ал нені жасамаған дұрыс екенін ашық айтамыз. Күмәндансаңыз — жай ғана сөйлесуге келіңіз, бұл тегін әрі ешнәрсеге міндеттемейді.', 'We truly care about the mood you leave in. That is why we never rush you: we ask, we listen and we tell you honestly what will suit you and what is better left undone. If you are unsure, just come in for a chat. It is free and commits you to nothing.'],
