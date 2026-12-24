@@ -101,7 +101,7 @@ h2 { font-size: clamp(38px, 4.2vw, 80px); letter-spacing: -.01em; }
 .about-text { align-self: center; padding: clamp(72px, 8.5vw, 160px) var(--pad) clamp(72px, 8.5vw, 160px) clamp(32px, 6vw, 120px); }
 .about-text h2 { color: var(--cherry); }
 .about-text p { max-width: 34em; margin-top: 1.2em; }
-.about-text h2 + p { max-width: 24em; margin-top: 1.3em; font: 400 clamp(23px, 1.85vw, 34px)/1.3 var(--display); }
+.about-text h2 + p, .express div h2 + p { max-width: 24em; margin-top: 1.3em; font: 400 clamp(23px, 1.85vw, 34px)/1.3 var(--display); }
 .about-text .sign { font: 400 clamp(24px, 1.9vw, 32px)/1.2 var(--display); color: var(--cherry); }
 
 /* Услуги */
@@ -126,7 +126,7 @@ h2 { font-size: clamp(38px, 4.2vw, 80px); letter-spacing: -.01em; }
 /* Экспресс */
 .express { display: grid; grid-template-columns: 1fr 1fr; align-items: center; overflow: hidden; padding: 0 var(--pad); background: var(--cherry); }
 .eight { margin: -.1em 0 -.12em -.06em; font: 400 clamp(300px, 58vw, 940px)/.95 var(--display); color: var(--rose); }
-.express p:not(.eight) { max-width: 32em; margin-top: 1.2em; }
+.express div p { max-width: 32em; margin-top: 1.2em; }
 .express .btn { margin-top: 36px; }
 
 /* Прайс */
@@ -140,7 +140,7 @@ h2 { font-size: clamp(38px, 4.2vw, 80px); letter-spacing: -.01em; }
 .price summary::-webkit-details-marker { display: none; }
 .price summary::after { content: ""; flex: none; width: 26px; height: 26px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate .35s; }
 .price details[open] summary::after { rotate: 135deg; }
-.price h3 { font-size: clamp(28px, 2.9vw, 48px); }
+.price h3 { font-size: clamp(24px, 2.2vw, 37px); }
 .price summary:hover h3, .price details[open] h3 { color: var(--cherry); }
 .price h4 { margin: 34px 0 8px; font: 400 26px/1.2 var(--display); }
 .rows { columns: 2; column-gap: clamp(32px, 6vw, 104px); padding-bottom: 20px; }
@@ -173,14 +173,14 @@ h2 { font-size: clamp(38px, 4.2vw, 80px); letter-spacing: -.01em; }
 .book-form p { text-align: center; font-size: 15px; }
 
 /* Гости и полукруг */
-.guests { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 36px); align-items: center; padding: var(--gap) var(--pad) clamp(72px, 9vw, 150px); text-align: center; background: var(--cherry-dark); }
+.guests { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 36px); align-items: center; padding: var(--gap) 11vw clamp(72px, 9vw, 150px); text-align: center; background: var(--cherry-dark); }
 .guests h2, .guests .more { grid-column: 1 / -1; }
 .reviews { --n: 3; grid-area: 2 / 2; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * 20px) / var(--n)); gap: 20px; padding: 0; list-style: none; text-align: left; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 28px; }
-.reviews li { display: flex; flex-direction: column; min-height: clamp(320px, 27vw, 460px); padding: clamp(24px, 2.2vw, 40px); border-radius: 28px; background: var(--champagne); color: var(--cherry-dark); scroll-snap-align: start; }
+.reviews li { display: flex; flex-direction: column; min-height: clamp(270px, 19.5vw, 370px); padding: clamp(22px, 1.8vw, 34px); border-radius: 28px; background: var(--champagne); color: var(--cherry-dark); scroll-snap-align: start; }
 .reviews li:nth-child(3n + 2) { background: var(--cherry); color: var(--champagne); }
 .reviews li:nth-child(3n) { background: var(--rose); color: var(--black); }
-.reviews li::before { content: "“"; height: .5em; font: 400 clamp(90px, 8vw, 140px)/.9 var(--display); }
-.reviews blockquote { margin: 0 0 28px; font: 400 clamp(27px, 2.25vw, 42px)/1.15 var(--display); text-wrap: pretty; }
+.reviews li::before { content: "“"; height: .5em; font: 400 clamp(76px, 6vw, 112px)/.9 var(--display); }
+.reviews blockquote { margin: 0 0 24px; font: 400 clamp(24px, 1.8vw, 34px)/1.18 var(--display); text-wrap: pretty; }
 .reviews p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: auto; padding-top: 16px; border-top: 1px solid; font-size: 16px; }
 .guests button { display: grid; place-items: center; grid-area: 2 / 1; width: 56px; height: 56px; padding: 0; border: 1.5px solid; border-radius: 50%; background: none; color: var(--champagne); cursor: pointer; transition: background-color .3s, color .3s; }
 .guests button[data-dir="1"] { grid-column: 3; }
@@ -293,6 +293,7 @@ h2 span { display: inline-block; }
   .tile { height: clamp(300px, 62vw, 560px); }
   .rows { columns: 1; }
   .book, .find { grid-template-columns: 1fr; }
+  .guests { padding-inline: var(--pad); }
   .reviews { --n: 2; }
 }
 
@@ -315,7 +316,7 @@ h2 span { display: inline-block; }
   .about-text { padding-inline: var(--pad); }
   .guests { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   .reviews { --n: 1; grid-column: 1 / -1; }
-  .reviews li { min-height: 270px; }
+  .reviews li { min-height: 240px; }
   .guests button { grid-row: 3; justify-self: end; }
   .guests button[data-dir="1"] { grid-column: 2; justify-self: start; }
   .express { padding-bottom: 72px; }
